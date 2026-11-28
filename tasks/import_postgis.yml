@@ -15,7 +15,7 @@
     path: "{{ server_path_postgis_dump }}"
   register: result_server_path_postgis_dump_stat
 
-- name: Fail if provided PostGIS dump file doesn't exists
+- name: Fail if provided PostGIS dump file does not exists
   ansible.builtin.fail:
     msg: "File cannot be found on the server at {{ server_path_postgis_dump }}"
   when: "not result_server_path_postgis_dump_stat.stat.exists"
