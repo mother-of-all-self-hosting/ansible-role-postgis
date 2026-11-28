@@ -46,6 +46,7 @@
               {{ postgis_container_network }}
           register: postgis_network_deletion_result
           changed_when: postgis_container_network in postgis_network_deletion_result.stdout
+          failed_when: postgis_network_deletion_result.rc != 0 and 'not found' not in postgis_network_deletion_result.stderr
 
 - name: Check existence of PostGIS local data path
   ansible.builtin.stat:
