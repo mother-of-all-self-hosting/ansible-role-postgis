@@ -120,7 +120,7 @@
     driver: bridge
     driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
 
-- name: Ensure PostGIS systemd service installed
+- name: Ensure PostGIS systemd service is present
   ansible.builtin.template:
     src: "{{ role_path }}/templates/systemd/postgis.service.j2"
     dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ postgis_identifier }}.service"
