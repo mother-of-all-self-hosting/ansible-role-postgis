@@ -29,7 +29,7 @@
         state: absent
 
     - name: Ensure PostGIS container network does not exist
-      when: postgis_container_network_deletion_enabled
+      when: postgis_container_network_deletion_enabled and postgis_container_network != 'host'
       block:
         - name: Ensure PostGIS container network does not exist via community.docker.docker_network
           when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'

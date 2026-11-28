@@ -55,9 +55,11 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {{ postgis_container_image_to_use }} \
       postgres {{ postgis_process_extra_arguments | join(' ') }}
 
+{% if postgis_container_network != 'host' %}
 {% for network in postgis_container_additional_networks %}
 ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ postgis_identifier }}
 {% endfor %}
+{% endif %}
 
 ExecStart={{ devture_systemd_docker_base_host_command_docker }} start --attach {{ postgis_identifier }}
 
