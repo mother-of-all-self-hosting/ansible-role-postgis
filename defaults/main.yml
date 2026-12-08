@@ -191,7 +191,7 @@ postgis_container_image_v17_version: "17-3.7"
 postgis_container_image_v18: "{{ postgis_container_image_registry_prefix }}{{ postgis_container_image_name }}:{{ postgis_container_image_v18_version }}{{ postgis_container_image_suffix }}"
 postgis_container_image_v18_version: "18-3.7"
 
-postgis_container_image_v19: "{{ postgis_container_image_registry_prefix }}{{ postgis_container_image_name }}:{{ postgis_container_image_v18_version }}{{ postgis_container_image_suffix }}"
+postgis_container_image_v19: "{{ postgis_container_image_registry_prefix }}{{ postgis_container_image_name }}:{{ postgis_container_image_v19_version }}{{ postgis_container_image_suffix }}"
 postgis_container_image_v19_version: "19-3.7"
 
 postgis_container_image_by_major_version:
