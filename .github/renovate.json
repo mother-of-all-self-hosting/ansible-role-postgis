@@ -15,7 +15,7 @@
       "description": "PostGIS series bumps within a Postgres major are automerged via branch push, but only for the majors that molecule/ has a scenario for. Adding a major here without adding its scenario would automerge an untested image",
       "matchPackageNames": ["postgis/postgis"],
       "matchUpdateTypes": ["minor", "patch"],
-      "matchCurrentValue": "/^(16|17|18)-/",
+      "matchCurrentValue": "/^(16|17|18|19)-/",
       "automerge": true,
       "automergeType": "branch"
     }
