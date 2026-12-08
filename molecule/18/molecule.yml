@@ -13,7 +13,7 @@ dependency:
 driver:
   name: docker
 platforms:
-  - name: postgis-${MOLECULE_DISTRO:-ubuntu2604}-17
+  - name: postgis-${MOLECULE_DISTRO:-ubuntu2604}-18
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-ubuntu2604}-ansible:latest"
     command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
