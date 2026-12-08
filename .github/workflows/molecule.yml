@@ -51,6 +51,7 @@ jobs:
         scenario:
           - "16"
           - "17"
+          - "18"
           - default
       fail-fast: false
 
