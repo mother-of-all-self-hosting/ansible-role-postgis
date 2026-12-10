@@ -26,6 +26,8 @@ postgis_run_path: "{{ postgis_base_path }}/run"
 postgis_data_in_container_path: "/data"
 postgis_bin_path: "{{ postgis_base_path }}/bin"
 
+postgis_architecture: amd64
+
 postgis_uid: ""
 postgis_gid: ""
 
