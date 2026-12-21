@@ -137,8 +137,6 @@ postgis_vacuum_default_databases_list: |
     ) | unique
   }}
 
-postgis_architecture: amd64
-
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 postgis_container_network: "{{ postgis_identifier }}"
 
