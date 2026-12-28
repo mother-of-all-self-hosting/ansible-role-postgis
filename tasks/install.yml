@@ -58,14 +58,25 @@
         postgis_container_image_to_use: "{{ postgis_detected_version_corresponding_container_image }}"
 
 # Even if we don't run the internal server, we still need this for running the CLI
-- name: Ensure PostGIS container image is pulled
+- name: Ensure PostGIS container image is pulled via community.docker.docker_image_pull
+  when: devture_systemd_docker_base_container_image_pull_method == 'ansible-module'
   community.docker.docker_image_pull:
     name: "{{ postgis_container_image_to_use }}"
     pull: always
-  register: postgis_container_image_pull_result
+  register: postgis_container_image_pull_result_ansible_module
   retries: "{{ devture_playbook_help_container_retries_count }}"
   delay: "{{ devture_playbook_help_container_retries_delay }}"
-  until: postgis_container_image_pull_result is not failed
+  until: postgis_container_image_pull_result_ansible_module is not failed
+
+- name: Ensure PostGIS container image is pulled via ansible.builtin.command
+  when: devture_systemd_docker_base_container_image_pull_method == 'command'
+  ansible.builtin.command:
+    cmd: "{{ devture_systemd_docker_base_host_command_docker }} pull {{ postgis_container_image_to_use }}"
+  register: postgis_container_image_pull_result_command
+  retries: "{{ devture_playbook_help_container_retries_count }}"
+  delay: "{{ devture_playbook_help_container_retries_delay }}"
+  until: postgis_container_image_pull_result_command is not failed
+  changed_when: "'Downloaded newer image' in postgis_container_image_pull_result_command.stdout"
 
 - name: Ensure PostGIS paths exist
   ansible.builtin.file:
@@ -152,7 +163,8 @@
         or postgis_network_creation_result_ansible_module.changed | default(false)
         or postgis_network_creation_result_command.changed | default(false)
         or postgis_systemd_service_result.changed | default(false)
-        or postgis_container_image_pull_result.changed | default(false)
+        or postgis_container_image_pull_result_ansible_module.changed | default(false)
+        or postgis_container_image_pull_result_command.changed | default(false)
       }}
 
 - name: Ensure managed PostGIS databases prepared
